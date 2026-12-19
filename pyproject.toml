@@ -1,0 +1,21 @@
+[project]
+name = "relay"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Pranav Singh Bohra", email = "pranavsinghbohra@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.168.1",
+    "psycopg[binary,pool]>=3.3.10",
+    "pydantic-settings>=2.16.4",
+]
+
+[project.scripts]
+relay = "relay:main"
+
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13.0"]
+build-backend = "uv_build"
