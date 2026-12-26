@@ -39,5 +39,12 @@ async def create_event(event: Event):
             "VALUES (%s, %s, %s, %s)",
             (event_id, event.event_type, Jsonb(event.payload), created_at),
         )
+
+        await conn.execute(
+            "INSERT INTO deliveries (event_id, receiver_id, status) "
+            "SELECT %s , receiver_id, 'pending' "
+            "FROM subscriptions WHERE event_type=%s",
+            (event_id, event.event_type)
+        )
     return {"id": event_id, **event.model_dump()}
 
