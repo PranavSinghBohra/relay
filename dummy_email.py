@@ -8,6 +8,7 @@ app = FastAPI()
 FAIL = False
 
 # making it slow
+# DELAY = 15
 DELAY = 0
 
 @app.post("/hooks")
