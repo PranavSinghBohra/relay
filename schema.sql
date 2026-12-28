@@ -91,6 +91,14 @@ ALTER TABLE ONLY public.receivers
 
 
 --
+-- Name: receivers receivers_url_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.receivers
+    ADD CONSTRAINT receivers_url_key UNIQUE (url);
+
+
+--
 -- Name: subscriptions subscriptions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
