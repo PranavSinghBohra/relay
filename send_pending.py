@@ -1,16 +1,16 @@
-import httpx
 import asyncio
+import httpx
 import psycopg
 from app.config import settings
 
 
-async def main():
+async def send_pending():
     async with await psycopg.AsyncConnection.connect(settings.database_url) as conn:
         cursor = await conn.execute(
             """
             SELECT deliveries.id , receivers.url, events.event_type, events.payload
             FROM deliveries 
-            JOIN receivers ON deliveries.receiver_id = receiver_id
+            JOIN receivers ON deliveries.receiver_id = receivers.id
             JOIN events ON deliveries.event_id = events.id
             WHERE deliveries.status = 'pending'
             """
@@ -36,6 +36,11 @@ async def main():
                     "UPDATE deliveries SET status = 'delivered' WHERE id = %s",
                     (row[0],),
                 )
+
+async def main():
+    while True:
+        await send_pending()
+        await asyncio.sleep(5)
 
 
 asyncio.run(main(), loop_factory=asyncio.SelectorEventLoop)
